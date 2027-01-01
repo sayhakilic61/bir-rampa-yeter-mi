@@ -7,7 +7,7 @@ Bazen yetmez: bir sonraki köşede yine kaldırım vardır. Mahalleni çiz, yük
 
 **Dene:** https://sayhakilic61.github.io/bir-rampa-yeter-mi/
 
-> **EN:** One ramp is often useless: the next corner has a kerb too. Draw your neighbourhood, mark the barriers, and this tool finds the set of repairs that, done together within a budget, opens the most destinations to wheelchair users. It compares that with picking repairs one by one, orders the work, and drafts a petition (Turkish). Exact search, no dependencies, offline, nothing leaves the device.
+🌍 **[Read this page in English](#english)**
 
 ![Örnek mahalle haritası ve birlikte seçilen onarımlar](docs/ekran.png)
 
@@ -49,3 +49,45 @@ Ağ bağlantısı CSP ile kapalıdır (`connect-src 'none'`). Açılan dosya ala
 ## Lisans
 
 **Tüm Hakları Saklıdır.** Kod yalnızca görüntüleme ve inceleme içindir; yazılı izin olmadan kopyalanamaz, değiştirilemez, dağıtılamaz veya başka projelerde kullanılamaz. Ayrıntılar ve FSEK uyarısı: [LICENSE](LICENSE). Canlı sayfayı kullanmak serbesttir.
+
+---
+
+## English
+
+**Is one ramp enough?**
+
+Often it is not: the next corner has a kerb too. Draw your neighbourhood and mark the high kerbs, the steps and the pavements that cars block. The tool finds **which repairs, done together** within a budget, open the most places to somebody in a wheelchair, and drafts a petition to the municipality. The page and the petition are in Turkish.
+
+### Why "together"?
+
+In the invented sample neighbourhood, with a budget of 6 points, out of every 100 places that a walking person can reach:
+
+| | Reachable |
+|---|---|
+| Manual wheelchair, today | 22 |
+| Same budget, repairs picked one by one | 50 |
+| Same budget, repairs picked together | 94 |
+
+Some repairs in the plan open nothing on their own. Looked at one by one they seem useless, yet they are the link in the middle of the route.
+
+### How it works
+
+- It counts the kinds of places within reach of each home: health centre, pharmacy, market, bus stop, school, park. A home weighs as much as the people who live there.
+- A branch-and-bound search picks the repairs. If it hits its step limit, the page says that the result may not be the best.
+- The order of the work is chosen so that the steps in between help as many people as possible, too.
+- **Tests:** in 120 random neighbourhoods the plan has the same reach and the same cost as a separate calculation that tries every set of repairs.
+
+### Limits
+
+- The map is a 7×7 sketch. It does not measure real streets, slopes or widths.
+- Points are not prices; they say how hard repairs are compared with each other.
+- It does not replace measuring on site, an accessibility expert or the word of disabled neighbours. It has not been tested with wheelchair users.
+- The petition is a draft and not legal advice. It refers to Turkish law.
+
+### Privacy and running it
+
+Network access is switched off by CSP and the map stays in your browser. Open `index.html`; run the tests with `node --test tests/*.test.js` (Node.js 20+).
+
+### Licence
+
+**All rights reserved.** The code is here to be read and reviewed. It may not be copied, changed, distributed or used in other projects without written permission; see [LICENSE](LICENSE). Anyone may use the live page for free.
