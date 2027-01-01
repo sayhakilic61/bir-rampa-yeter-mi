@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Mahalleni çiz, engelleri işaretle. Eldeki bütçeyle hangi kaldırım onarımlarının tekerlekli sandalyedeki birine en çok yolu açtığını gör.">
+<title>Bir Rampa Yeter mi?</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><div class="in">
+  <h1>Bir rampa yeter mi?</h1>
+  <p>Bazen yetmez: bir sonraki köşede yine kaldırım vardır. Mahalleni çiz, engelleri işaretle; hangi onarımlar <b>birlikte</b> yapılırsa en çok yol açılır, gör.</p>
+</div></header>
+<main>
+  <div class="cols">
+    <section aria-labelledby="h-map" class="mapside">
+      <h2 id="h-map" class="hid">Mahalle haritası</h2>
+      <div class="row">
+        <label class="who">Kim yola çıkıyor? <select id="who"></select></label>
+        <div class="seg" role="group" aria-label="Harita görünümü"><button type="button" id="v-now" aria-pressed="true">Bugün</button><button type="button" id="v-after" aria-pressed="false">Onarımdan sonra</button></div>
+      </div>
+      <p id="sample" class="sample" hidden>Bu mahalle uydurmadır. Bir sokağa ya da köşeye dokunup değiştir, ya da boş haritayla başla.</p>
+      <div class="plate" id="plate"><svg id="map" viewBox="0 0 740 740" role="group" aria-label="Mahalle haritası. Ok tuşlarıyla gez, düzenlemek için Enter."></svg></div>
+      <div id="edit" class="edit"></div>
+      <div class="row tools">
+        <button type="button" id="undo">Geri al</button><button type="button" id="zoom" aria-pressed="false">Haritayı büyüt</button><button type="button" id="empty">Boş harita</button><button type="button" id="demo">Örnek mahalle</button>
+      </div>
+      <div id="key" class="key"></div>
+    </section>
+    <section aria-labelledby="verdict" class="result">
+      <h2 id="verdict"></h2>
+      <p id="lead" class="lead"></p>
+      <div id="bars" class="bars"></div>
+      <div class="budget"><label for="budget">Onarım bütçesi</label><output id="budget-out" for="budget"></output><input id="budget" type="range" min="0" max="30" step="1"></div>
+      <p id="equal" class="note"></p>
+      <h3 id="h-plan">Yapılacaklar, sırasıyla</h3>
+      <ol id="plan"></ol>
+      <p id="left" class="left"></p>
+      <p id="proof" class="note"></p>
+    </section>
+  </div>
+
+  <section class="band" aria-labelledby="h-letter">
+    <h2 id="h-letter">Belediyeye dilekçe taslağı</h2>
+    <p id="missing" class="note"></p>
+    <textarea id="letter" readonly rows="16" aria-labelledby="h-letter"></textarea>
+    <div class="row tools"><button type="button" id="copy" class="main">Dilekçeyi kopyala</button></div>
+    <p class="note">Göndermeden önce oku, köşeli parantezleri doldur. Hukuki danışmanlık değildir. Dayanak: <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5378.htm">5378 sayılı Kanun</a>. Denetim istemek için: <a href="https://aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/erisilebilirlik-izleme-ve-denetleme-yonetmeligi/">Erişilebilirlik İzleme ve Denetleme Yönetmeliği</a>.</p>
+  </section>
+
+  <section class="band" aria-labelledby="h-set">
+    <h2 id="h-set">Varsayımları değiştir</h2>
+    <div class="three">
+      <fieldset id="avoid"><legend>Yola çıkan kişi neyi aşamaz?</legend></fieldset>
+      <fieldset id="costs"><legend>Onarım kaç puan?</legend></fieldset>
+      <fieldset><legend>Mesafe</legend>
+        <label class="num">Tek yönde en çok (metre)<input id="limit" type="number" min="100" max="5000" step="50" inputmode="numeric"></label>
+        <label class="num">Bir sokak parçası (metre)<input id="step" type="number" min="20" max="500" step="10" inputmode="numeric"></label>
+        <p class="note">Puanlar belediye fiyatı değildir; onarımların birbirine göre zorluğunu anlatır. Kendi bildiğinle değiştir.</p>
+      </fieldset>
+    </div>
+    <div class="row tools" id="files"><button type="button" id="save" hidden>Haritayı dosyaya kaydet</button><button type="button" id="open">Dosyadan aç</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+  </section>
+  <p class="note">Harita yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez. Bir karar aracıdır; yerinde ölçümün, erişilebilirlik uzmanının ya da engelli mahallelinin sözünün yerine geçmez.</p>
+</main>
+<footer class="foot"><p>© 2026 Sayha Kılıç. Tüm hakları saklıdır. Sayfayı kullanmak serbesttir. <a href="https://github.com/sayhakilic61/bir-rampa-yeter-mi">Kaynak ve lisans</a></p></footer>
+<p id="msg" role="status"></p>
+<script src="src/engine.js"></script>
+<script src="src/demo.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
